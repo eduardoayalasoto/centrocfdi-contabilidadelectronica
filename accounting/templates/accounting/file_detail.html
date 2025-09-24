@@ -1,0 +1,261 @@
+{% extends 'accounting/base.html' %}
+
+{% block title %}Detalle del Archivo - Contabilidad Electrónica{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'file_list' %}">Archivos</a></li>
+                    <li class="breadcrumb-item active">{{ file.company.name }} - {{ file.get_file_type_display }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <!-- File Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-file-earmark-text text-primary"></i>
+                        Información del Archivo
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>ID:</strong></td>
+                                    <td><code>{{ file.id }}</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Empresa:</strong></td>
+                                    <td>{{ file.company.name }} ({{ file.company.rfc }})</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tipo:</strong></td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ file.get_file_type_display }}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Período:</strong></td>
+                                    <td>{{ file.period_month|stringformat:"02d" }}/{{ file.period_year }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Estado:</strong></td>
+                                    <td>
+                                        {% if file.status == 'PENDING' %}
+                                            <span class="badge bg-warning">
+                                                <i class="bi bi-clock"></i> {{ file.get_status_display }}
+                                            </span>
+                                        {% elif file.status == 'PROCESSING' %}
+                                            <span class="badge bg-info">
+                                                <i class="bi bi-arrow-clockwise animate-spin"></i> {{ file.get_status_display }}
+                                            </span>
+                                        {% elif file.status == 'COMPLETED' %}
+                                            <span class="badge bg-success">
+                                                <i class="bi bi-check-circle"></i> {{ file.get_status_display }}
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-danger">
+                                                <i class="bi bi-exclamation-circle"></i> {{ file.get_status_display }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fecha Subida:</strong></td>
+                                    <td>{{ file.upload_date|date:"d/m/Y H:i:s" }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fecha Procesado:</strong></td>
+                                    <td>
+                                        {% if file.processed_date %}
+                                            {{ file.processed_date|date:"d/m/Y H:i:s" }}
+                                        {% else %}
+                                            <span class="text-muted">Pendiente</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Archivo Transformado:</strong></td>
+                                    <td>
+                                        {% if file.transformed_file %}
+                                            <i class="bi bi-check-circle text-success"></i> Disponible
+                                        {% else %}
+                                            <i class="bi bi-x-circle text-muted"></i> No disponible
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    {% if file.error_message %}
+                        <div class="alert alert-danger mt-3">
+                            <h6><i class="bi bi-exclamation-triangle"></i> Error de Procesamiento:</h6>
+                            <p class="mb-0">{{ file.error_message }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Processing Log -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-list-ul text-info"></i>
+                        Log de Procesamiento
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if logs %}
+                        <div class="timeline">
+                            {% for log in logs %}
+                                <div class="timeline-item mb-3">
+                                    <div class="d-flex">
+                                        <div class="flex-shrink-0">
+                                            {% if log.is_error %}
+                                                <i class="bi bi-exclamation-circle text-danger"></i>
+                                            {% else %}
+                                                <i class="bi bi-check-circle text-success"></i>
+                                            {% endif %}
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <h6 class="mb-1">{{ log.step }}</h6>
+                                            <p class="mb-1">{{ log.message }}</p>
+                                            <small class="text-muted">{{ log.timestamp|date:"d/m/Y H:i:s" }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No hay logs de procesamiento disponibles.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Actions Card -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-tools text-primary"></i>
+                        Acciones
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'download_file' file.id 'original' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-download"></i> Descargar Original
+                        </a>
+                        {% if file.transformed_file %}
+                            <a href="{% url 'download_file' file.id 'transformed' %}" class="btn btn-success">
+                                <i class="bi bi-file-earmark-arrow-down"></i> Descargar Transformado
+                            </a>
+                        {% endif %}
+                        {% if file.status == 'ERROR' %}
+                            <button class="btn btn-warning" onclick="reprocessFile('{{ file.id }}')">
+                                <i class="bi bi-arrow-clockwise"></i> Reprocesar
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Monitor (for processing files) -->
+            {% if file.status == 'PROCESSING' or file.status == 'PENDING' %}
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-activity text-info"></i>
+                            Monitor de Estado
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Procesando...</span>
+                            </div>
+                            <p class="mt-2">
+                                El archivo está siendo procesado.<br>
+                                Esta página se actualizará automáticamente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Company Info -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-building text-secondary"></i>
+                        Información de la Empresa
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <h6>{{ file.company.name }}</h6>
+                    <p class="mb-2"><strong>RFC:</strong> {{ file.company.rfc }}</p>
+                    <p class="mb-0">
+                        <small class="text-muted">
+                            Registrada: {{ file.company.created_at|date:"d/m/Y" }}
+                        </small>
+                    </p>
+                    <a href="{% url 'file_list' %}?company={{ file.company.id }}" class="btn btn-outline-primary btn-sm mt-2">
+                        <i class="bi bi-file-earmark-text"></i> Ver otros archivos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.animate-spin {
+    animation: spin 2s linear infinite;
+}
+</style>
+
+<script>
+// Auto-refresh for processing files
+{% if file.status == 'PROCESSING' or file.status == 'PENDING' %}
+    setInterval(function() {
+        fetch('{% url "api_file_status" file.id %}')
+            .then(response => response.json())
+            .then(data => {
+                if (data.status !== '{{ file.status }}') {
+                    location.reload();
+                }
+            })
+            .catch(error => {
+                console.error('Error checking file status:', error);
+            });
+    }, 5000); // Check every 5 seconds
+{% endif %}
+
+function reprocessFile(fileId) {
+    if (confirm('¿Está seguro de que desea reprocesar este archivo?')) {
+        // This would require implementing a reprocess endpoint
+        alert('Funcionalidad de reprocesamiento en desarrollo');
+    }
+}
+</script>
+{% endblock %}
