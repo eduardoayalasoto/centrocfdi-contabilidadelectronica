@@ -1,6 +1,9 @@
-Django>=4.2.0
-pandas>=2.0.0
-openpyxl>=3.1.0
-xmltodict>=0.13.0
-lxml>=4.9.0
-python-dateutil>=2.8.0
+Django>=5.0
+pandas>=2.2
+openpyxl>=3.1
+lxml>=4.9
+python-dateutil>=2.9
+cryptography>=42.0
+python-dotenv>=1.0
+bleach>=6.0
+django-widget-tweaks>=1.4

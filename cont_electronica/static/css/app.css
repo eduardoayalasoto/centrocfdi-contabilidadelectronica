@@ -1,0 +1,9 @@
+body {
+  font-family: 'Nunito', sans-serif;
+}
+.alert-emoji {
+  font-size: 1.1rem;
+}
+.table-preview tbody tr:nth-child(odd) {
+  background-color: #f8f9fa;
+}

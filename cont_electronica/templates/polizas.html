@@ -1,0 +1,67 @@
+{% extends 'base_softui.html' %}
+{% load widget_tweaks %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-header pb-0"><h5 class="mb-0">Pólizas y auxiliares</h5></div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data" class="row g-3">
+          {% csrf_token %}
+          {% include 'components/_form_errors.html' with form=form %}
+          <div class="col-md-6">
+            <label class="form-label">Empresa</label>
+            {{ form.empresa|add_class:"form-select" }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Mes</label>
+            {{ form.mes|add_class:"form-control" }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Año</label>
+            {{ form.anio|add_class:"form-control" }}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Tipo de auxiliar</label>
+            {{ form.tipo|add_class:"form-select" }}
+          </div>
+          <div class="col-12">
+            <label class="form-label">Archivo XLSX/CSV</label>
+            {{ form.archivo|add_class:"form-control" }}
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit">Validar y generar XML</button>
+            <a class="btn btn-outline-secondary" href="{% url 'layouts' %}">Descargar layouts</a>
+          </div>
+        </form>
+      </div>
+    </div>
+    {% if errores %}
+    <div class="card mt-4">
+      <div class="card-header pb-0"><h6 class="mb-0">Errores ❌</h6></div>
+      <div class="card-body">
+        <ul class="mb-0">
+          {% for error in errores %}<li>{{ error }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+    {% include 'components/_table_preview.html' with preview=preview %}
+  </div>
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-header pb-0"><h6 class="mb-0">Recomendaciones</h6></div>
+      <div class="card-body">
+        <ul>
+          <li>Captura NumUnIdenPol conforme a tu póliza contable.</li>
+          <li>Conceptos claros facilitan la revisión del SAT.</li>
+          <li>Adjunta UUID de CFDI en columnas dedicadas.</li>
+        </ul>
+        {% if xml_generado %}
+          <a download="{{ xml_nombre }}" href="data:application/xml;base64,{{ xml_generado }}" class="btn btn-success w-100">Descargar XML</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

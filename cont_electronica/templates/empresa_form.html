@@ -1,0 +1,41 @@
+{% extends 'base_softui.html' %}
+{% load widget_tweaks %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header pb-0"><h5 class="mb-0">{{ empresa|default_if_none:"Nueva empresa" }}</h5></div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data" class="row g-3">
+          {% csrf_token %}
+          {% include 'components/_form_errors.html' with form=form %}
+          <div class="col-md-6">
+            <label class="form-label">Razón social</label>
+            {{ form.razon_social|add_class:"form-control" }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">RFC</label>
+            {{ form.rfc|add_class:"form-control" }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Certificado (.cer)</label>
+            {{ form.csd_cer|add_class:"form-control" }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Llave privada (.key)</label>
+            {{ form.csd_key|add_class:"form-control" }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Contraseña</label>
+            {{ form.csd_password|add_class:"form-control" }}
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit">Guardar</button>
+            <a href="{% url 'empresas' %}" class="btn btn-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
