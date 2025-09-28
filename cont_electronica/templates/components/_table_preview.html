@@ -1,0 +1,27 @@
+{% if preview %}
+  <div class="card mt-4">
+    <div class="card-header pb-0"><h6 class="mb-0">Previsualización</h6></div>
+    <div class="card-body px-3 py-3">
+      <div class="table-responsive">
+        <table class="table table-preview">
+          <thead>
+            <tr>
+              {% for key in preview.0.keys %}
+                <th>{{ key }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in preview %}
+              <tr>
+                {% for value in row.values %}
+                  <td>{{ value }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endif %}

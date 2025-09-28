@@ -1,0 +1,32 @@
+{% extends 'base_softui.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Catálogo de Cuentas</h5>
+        <p class="card-text">Carga tu catálogo y genera el XML sellado con un clic. ✅</p>
+        <a href="{% url 'catalogo' %}" class="btn btn-primary">Ir al módulo</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Balanza de Comprobación</h5>
+        <p class="card-text">Valida saldos y genera tu balanza electrónica. 📊</p>
+        <a href="{% url 'balanza' %}" class="btn btn-primary">Ir al módulo</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Pólizas y auxiliares</h5>
+        <p class="card-text">Integra pólizas, folios y auxiliares con validaciones. 📂</p>
+        <a href="{% url 'polizas' %}" class="btn btn-primary">Ir al módulo</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
