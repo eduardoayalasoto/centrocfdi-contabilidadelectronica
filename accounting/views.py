@@ -7,6 +7,7 @@ from .models import Company, AccountingFile, TransformationLog
 from .forms import AccountingFileUploadForm, CompanyForm
 from .transformations import AccountingTransformer
 import logging
+from common.excel import build_balanza_layout, build_catalog_layout, build_polizas_layout
 
 logger = logging.getLogger(__name__)
 
@@ -211,3 +212,33 @@ def api_file_status(request, file_id):
         })
     except AccountingFile.DoesNotExist:
         return JsonResponse({'error': 'Archivo no encontrado'}, status=404)
+
+
+def _excel_layout_response(builder, filename: str) -> HttpResponse:
+    """Helper to build an Excel layout response."""
+
+    # Each ``builder`` returns a ``BytesIO`` positioned at the beginning of the
+    # generated workbook.  We keep the helper tiny so the three views below stay
+    # easy to read and, more importantly, straightforward to unit test.
+    layout_io = builder()
+    response = HttpResponse(
+        layout_io.getvalue(),
+        content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    )
+    response['Content-Disposition'] = f'attachment; filename="{filename}"'
+    return response
+
+
+def catalogo_layout(request):
+    """Descarga del layout del catálogo de cuentas."""
+    return _excel_layout_response(build_catalog_layout, 'layout_catalogo.xlsx')
+
+
+def balanza_layout(request):
+    """Descarga del layout de la balanza de comprobación."""
+    return _excel_layout_response(build_balanza_layout, 'layout_balanza.xlsx')
+
+
+def polizas_layout(request):
+    """Descarga del layout de pólizas."""
+    return _excel_layout_response(build_polizas_layout, 'layout_polizas.xlsx')
