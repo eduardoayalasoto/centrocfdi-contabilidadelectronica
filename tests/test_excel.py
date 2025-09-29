@@ -34,13 +34,13 @@ class ExcelLayoutBuilderTests(unittest.TestCase):
         expected = [f"{idx}. {text}" for idx, text in enumerate(excel.CATALOGO_INSTRUCTIONS, start=1)]
         self.assertEqual(instructions, expected)
 
-    def test_freeze_panes_configuration(self):
-        """All sheets should freeze the first three rows to keep headers visible."""
+    def test_freeze_panes_is_disabled(self):
+        """Layouts should not ship with panel locks so users can desplazar libremente."""
 
         workbook = self._load_from_builder(excel.build_polizas_layout)
         for sheet_name in workbook.sheetnames:
             sheet = workbook[sheet_name]
-            self.assertEqual(sheet.freeze_panes, "A4")
+            self.assertIsNone(sheet.freeze_panes)
 
     def test_extra_sheets_have_expected_headers(self):
         """Extra sheets defined for pólizas must mirror the configured headers."""

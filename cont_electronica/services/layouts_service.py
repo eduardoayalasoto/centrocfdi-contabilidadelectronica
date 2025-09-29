@@ -14,7 +14,7 @@ from common import excel
 def get_cod_agrupador_catalog() -> pd.DataFrame:
     """Carga el catálogo oficial del SAT desde assets."""
 
-    return pd.read_csv(settings.COD_AGRUPADOR_PATH, dtype=str)
+    return pd.read_csv(settings.COD_AGRUPADOR_PATH, dtype=str, keep_default_na=False)
 
 
 def build_layout_catalogo_preloaded_codagrup() -> bytes:

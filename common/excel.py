@@ -57,8 +57,6 @@ def _populate_instructions_sheet(
         # ``A{n}`` contains the numbered instruction text.
         ws.append([f"{idx}. {instruction}"])
 
-    # Freeze the header rows so they remain visible when scrolling.
-    ws.freeze_panes = "A4"
 
 
 def _populate_layout_sheet(ws: Worksheet, headers: Sequence[str]) -> None:
@@ -78,8 +76,6 @@ def _populate_layout_sheet(ws: Worksheet, headers: Sequence[str]) -> None:
     # Third row: the column headers supplied by the caller.
     ws.append(list(headers))
 
-    # Freeze panes so that header rows stay put while scrolling the sheet.
-    ws.freeze_panes = "A4"
 
 
 def _workbook_to_bytes(workbook: Workbook) -> BytesIO:
@@ -147,10 +143,12 @@ CATALOGO_HEADERS: List[str] = [
 
 # Step-by-step guidance shown in the instructions sheet for Catálogo.
 CATALOGO_INSTRUCTIONS: List[str] = [
-    "Capture los datos generales de la empresa en las primeras columnas.",
-    "Utilice el catálogo del SAT para el campo CodigoAgrupador.",
-    "Use 'D' para cuentas de naturaleza deudora y 'A' para acreedora.",
-    "La columna SubcuentaDe debe referenciar la cuenta padre cuando aplique.",
+    "Revise la hoja Catálogo: todas las cuentas del SAT ya vienen precargadas para que solo complete la información propia.",
+    "Capture primero los datos generales (RFC, Mes, Año, TipoEnvio, NumeroOrden y NumeroTramite) antes de editar las cuentas.",
+    "Rellene únicamente las columnas Cuenta, Descripcion, Naturaleza, Nivel, SubcuentaDe, SaldoInicial y SaldoFinal cuando la fila aplique.",
+    "Use 'D' para cuentas de naturaleza deudora y 'A' para cuentas acreedoras según el comportamiento contable de la cuenta.",
+    "Respete la jerarquía indicada en la columna Nivel y relacione subcuentas con su cuenta padre mediante el campo SubcuentaDe.",
+    "Puede eliminar o dejar en blanco las filas que no utilice; el validador ignorará las filas sin datos capturados.",
 ]
 
 # Column names used in the Balanza (trial balance) layout sheet.
@@ -170,10 +168,12 @@ BALANZA_HEADERS: List[str] = [
 
 # Guidance entries displayed for the Balanza layout.
 BALANZA_INSTRUCTIONS: List[str] = [
-    "El saldo inicial corresponde al cierre del período anterior.",
-    "Los montos deben expresarse con dos decimales.",
-    "Indique el tipo de envío: 'N' normal o 'C' complementaria.",
-    "Utilice el mismo número de cuenta que en el catálogo registrado.",
+    "Complete los datos generales (RFC, Mes, Año, TipoEnvio, NumeroOrden y NumeroTramite) para identificar el envío.",
+    "Utilice exactamente los mismos números de cuenta registrados en el catálogo para mantener la trazabilidad.",
+    "El saldo inicial debe coincidir con el saldo final del período anterior registrado en el SAT.",
+    "Capture los importes con dos decimales y sin separadores de miles para evitar rechazos.",
+    "Verifique que el movimiento del período (Debe y Haber) concuerde con la variación entre los saldos inicial y final.",
+    "Indique el tipo de envío con 'N' (normal) o 'C' (complementaria) y conserve la evidencia del ajuste cuando sea complementaria.",
 ]
 
 # Column names used for the main Pólizas sheet.
@@ -192,10 +192,12 @@ POLIZAS_HEADERS: List[str] = [
 
 # Steps displayed in the instruction sheet for the Pólizas layout.
 POLIZAS_INSTRUCTIONS: List[str] = [
-    "Cada póliza debe tener un identificador único (NumUnIdenPol).",
-    "La fecha debe estar en formato YYYY-MM-DD.",
-    "Especifique el tipo de póliza: Ingreso, Egreso o Diario.",
-    "Utilice las hojas complementarias para detallar los movimientos y comprobantes.",
+    "Capture los datos generales (RFC, Mes, Año, TipoEnvio, NumeroOrden y NumeroTramite) en la parte superior de la hoja Pólizas.",
+    "Cada póliza debe tener un identificador único (NumUnIdenPol) y una fecha en formato AAAA-MM-DD.",
+    "Seleccione el tipo de póliza (Ingreso, Egreso o Diario) conforme al movimiento contable registrado.",
+    "Detalle cada movimiento en la hoja Transacciones con el número de cuenta SAT, descripción y montos en Debe/Haber.",
+    "Utilice las hojas CompNal y CompExt para asociar comprobantes nacionales o extranjeros con su UUID/TaxID y tipo de cambio.",
+    "Los pagos con cheque o transferencia deben describirse en las hojas respectivas para mantener la trazabilidad bancaria.",
 ]
 
 # Each tuple describes an extra sheet (name + headers) for the Pólizas file.
