@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" role="img" aria-labelledby="title desc">
+  <title id="title">SoftUI Contabilidad</title>
+  <desc id="desc">Logotipo minimalista para la plataforma de Contabilidad Electrónica SAT</desc>
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5e72e4" />
+      <stop offset="100%" stop-color="#825ee4" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="40" rx="12" fill="#f8f9fe" />
+  <g transform="translate(12,8)">
+    <rect width="24" height="24" rx="8" fill="url(#grad)" />
+    <path d="M10 9c3.2-1.8 5.8-.6 6.4 2.4.4 1.8-.5 3.6-2.2 4.6l-4.2 2.4" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M12.8 5l-1.2 3.6M14.8 20.4l-1.2 3.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+  </g>
+  <text x="56" y="25" font-family="'Open Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#2d3436">
+    Contabilidad SAT
+  </text>
+</svg>

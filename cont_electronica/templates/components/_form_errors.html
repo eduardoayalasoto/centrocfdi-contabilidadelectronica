@@ -1,7 +1,7 @@
 {% if form.errors %}
-  <div class="alert alert-danger">
+  <div class="alert alert-danger bg-gradient-danger text-white border-0 shadow">
     <strong>❌ El formulario contiene errores:</strong>
-    <ul class="mb-0">
+    <ul class="mb-0 mt-2">
       {% for field, errors in form.errors.items %}
         <li><strong>{{ field }}</strong>: {{ errors|join:', ' }}</li>
       {% endfor %}

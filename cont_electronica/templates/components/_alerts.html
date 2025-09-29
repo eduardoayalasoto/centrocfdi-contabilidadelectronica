@@ -1,6 +1,9 @@
 {% if messages %}
   {% for message in messages %}
-    <div class="alert alert-{{ message.tags }} shadow-sm" role="alert">
+    <div
+      class="alert shadow border-0 {% if 'success' in message.tags %}alert-success bg-gradient-success text-white{% elif 'warning' in message.tags %}alert-warning bg-gradient-warning text-white{% elif 'error' in message.tags or 'danger' in message.tags %}alert-danger bg-gradient-danger text-white{% else %}alert-info bg-gradient-info text-white{% endif %}"
+      role="alert"
+    >
       <span class="alert-emoji">{% if 'success' in message.tags %}✅{% elif 'warning' in message.tags %}⚠️{% elif 'error' in message.tags or 'danger' in message.tags %}❌{% else %}ℹ️{% endif %}</span>
       <span class="ms-2">{{ message }}</span>
     </div>
