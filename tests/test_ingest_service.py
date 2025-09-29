@@ -32,6 +32,44 @@ def _build_catalogo_layout() -> BytesIO:
     return buffer
 
 
+def _build_catalogo_layout_with_metadata() -> BytesIO:
+    """Build a layout with filas de cabecera y metadatos antes de la tabla."""
+
+    filas = [
+        ["Versión", "1.3", "", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", "", "", ""],
+        [
+            "RFC",
+            "Mes",
+            "Año",
+            "TipoEnvio",
+            "CodigoAgrupador",
+            "Cuenta",
+            "Descripcion",
+            "Naturaleza",
+            "Nivel",
+        ],
+        [
+            "CHM940829HM8",
+            "9",
+            "2025",
+            "Ordinario",
+            "180.01",
+            "111000",
+            "Crédito mercantil",
+            "D",
+            "2",
+        ],
+    ]
+    df = pd.DataFrame(filas)
+    buffer = BytesIO()
+    with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
+        df.to_excel(writer, index=False, header=False)
+    buffer.seek(0)
+    buffer.name = "catalogo.xlsx"  # type: ignore[attr-defined]
+    return buffer
+
+
 def test_parse_catalogo_accepts_sat_headers() -> None:
     """Layouts descargados del SAT deben ingresar sin errores de columnas."""
 
@@ -49,3 +87,18 @@ def test_parse_catalogo_accepts_sat_headers() -> None:
     assert primera_fila["Desc"] == "Crédito mercantil"
     assert primera_fila["Natur"] == "D"
     assert str(primera_fila["Nivel"]) == "2"
+
+
+def test_parse_catalogo_detects_header_with_metadata_rows() -> None:
+    """Los layouts con filas de versión deben detectarse y normalizarse."""
+
+    archivo = _build_catalogo_layout_with_metadata()
+    ingestion = ingest_service.parse_xlsx_catalogo(archivo)
+
+    assert ingestion.errores == []
+    dataframe = ingestion.dataframe
+    assert "CodAgrup" in dataframe.columns
+    assert "NumCta" in dataframe.columns
+    assert len(dataframe) == 1
+    assert dataframe.iloc[0]["NumCta"] == "111000"
+    assert dataframe.iloc[0]["CodAgrup"] == "180.01"
