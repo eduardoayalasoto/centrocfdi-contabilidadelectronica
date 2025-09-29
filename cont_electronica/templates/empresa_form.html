@@ -3,8 +3,11 @@
 {% block content %}
 <div class="row">
   <div class="col-lg-8">
-    <div class="card">
-      <div class="card-header pb-0"><h5 class="mb-0">{{ empresa|default_if_none:"Nueva empresa" }}</h5></div>
+    <div class="card shadow border-0">
+      <div class="card-header pb-0">
+        <h5 class="mb-0">{{ empresa|default_if_none:"Nueva empresa" }}</h5>
+        <small class="text-muted">Carga o actualiza tu CSD seguro y cifrado.</small>
+      </div>
       <div class="card-body">
         <form method="post" enctype="multipart/form-data" class="row g-3">
           {% csrf_token %}
@@ -29,9 +32,9 @@
             <label class="form-label">Contraseña</label>
             {{ form.csd_password|add_class:"form-control" }}
           </div>
-          <div class="col-12">
-            <button class="btn btn-primary" type="submit">Guardar</button>
-            <a href="{% url 'empresas' %}" class="btn btn-secondary">Cancelar</a>
+          <div class="col-12 d-flex gap-2">
+            <button class="btn btn-soft-primary" type="submit">Guardar</button>
+            <a href="{% url 'empresas' %}" class="btn btn-outline-secondary">Cancelar</a>
           </div>
         </form>
       </div>

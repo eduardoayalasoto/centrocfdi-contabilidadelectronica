@@ -1,9 +1,41 @@
 body {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Open Sans', sans-serif;
 }
+
 .alert-emoji {
   font-size: 1.1rem;
 }
+
+.navbar-brand-img {
+  max-height: 40px;
+}
+
+.nav-link.active {
+  background-color: #ffffff !important;
+  box-shadow: 0 10px 30px -12px rgba(23, 43, 77, 0.35);
+}
+
+.nav-link.active .nav-link-text,
+.nav-link.active i {
+  color: #344767 !important;
+  font-weight: 700;
+}
+
 .table-preview tbody tr:nth-child(odd) {
-  background-color: #f8f9fa;
+  background-color: rgba(236, 239, 241, 0.5);
+}
+
+.table-preview tbody tr:hover {
+  background-color: rgba(73, 163, 241, 0.08);
+}
+
+.btn-soft-primary {
+  background: linear-gradient(310deg, #2152ff, #21d4fd);
+  color: #fff;
+  border: 0;
+}
+
+.btn-soft-primary:hover {
+  opacity: 0.9;
+  color: #fff;
 }

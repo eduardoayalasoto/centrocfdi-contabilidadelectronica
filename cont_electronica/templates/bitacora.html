@@ -1,15 +1,15 @@
 {% extends 'base_softui.html' %}
 {% block content %}
-<div class="card">
-  <div class="card-header d-flex justify-content-between align-items-center">
+<div class="card shadow border-0">
+  <div class="card-header pb-0 d-flex justify-content-between align-items-center">
     <div>
       <h5 class="mb-0">Bitácora de procesos</h5>
-      <small class="text-muted">Filtros por fecha y exportación a CSV. 📜</small>
+      <small class="text-muted">Filtra por fechas y descarga CSV con tu historial. 📜</small>
     </div>
-    <a href="?export=csv" class="btn btn-outline-primary"><i class="fas fa-download"></i> Exportar CSV</a>
+    <a href="?export=csv" class="btn btn-soft-primary"><i class="fas fa-download me-2"></i>Exportar CSV</a>
   </div>
   <div class="card-body">
-    <form class="row g-2 mb-3" method="get">
+    <form class="row g-3 mb-4" method="get">
       <div class="col-md-4">
         <label class="form-label">Desde</label>
         <input type="date" class="form-control" name="desde" value="{{ desde }}" />
@@ -18,35 +18,44 @@
         <label class="form-label">Hasta</label>
         <input type="date" class="form-control" name="hasta" value="{{ hasta }}" />
       </div>
-      <div class="col-md-4 d-flex align-items-end">
-        <button class="btn btn-primary me-2" type="submit">Aplicar filtro</button>
-        <a href="{% url 'bitacora' %}" class="btn btn-secondary">Limpiar</a>
+      <div class="col-md-4 d-flex align-items-end gap-2">
+        <button class="btn btn-soft-primary" type="submit">Aplicar filtro</button>
+        <a href="{% url 'bitacora' %}" class="btn btn-outline-secondary">Limpiar</a>
       </div>
     </form>
     <div class="table-responsive">
-      <table class="table">
+      <table class="table align-items-center mb-0">
         <thead>
           <tr>
-            <th>Fecha</th>
-            <th>Empresa</th>
-            <th>Módulo</th>
-            <th>Estado</th>
-            <th>Archivo</th>
-            <th>Resumen</th>
+            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Fecha</th>
+            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Empresa</th>
+            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Módulo</th>
+            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Estado</th>
+            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Archivo</th>
+            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Resumen</th>
           </tr>
         </thead>
         <tbody>
           {% for proc in procesamientos %}
           <tr>
-            <td>{{ proc.created_at|date:"d/m/Y H:i" }}</td>
-            <td>{{ proc.empresa.razon_social }}<br/><small>{{ proc.empresa.rfc }}</small></td>
-            <td>{{ proc.get_modulo_display }}</td>
-            <td>{% if proc.estado == 'ok' %}✅{% elif proc.estado == 'warning' %}⚠️{% else %}❌{% endif %}</td>
-            <td>{{ proc.nombre_archivo_subido }}</td>
-            <td><code>{{ proc.resumen|safe }}</code></td>
+            <td class="text-sm">{{ proc.created_at|date:"d/m/Y H:i" }}</td>
+            <td class="text-sm">
+              <strong>{{ proc.empresa.razon_social }}</strong>
+              <div class="text-xs text-muted">{{ proc.empresa.rfc }}</div>
+            </td>
+            <td class="text-sm">{{ proc.get_modulo_display }}</td>
+            <td class="text-center">
+              <span class="badge rounded-pill {% if proc.estado == 'ok' %}bg-gradient-success{% elif proc.estado == 'warning' %}bg-gradient-warning{% else %}bg-gradient-danger{% endif %}">
+                {% if proc.estado == 'ok' %}✅ OK{% elif proc.estado == 'warning' %}⚠️ Warning{% else %}❌ Error{% endif %}
+              </span>
+            </td>
+            <td class="text-sm">{{ proc.nombre_archivo_subido }}</td>
+            <td><code class="text-xs">{{ proc.resumen|safe }}</code></td>
           </tr>
           {% empty %}
-          <tr><td colspan="6" class="text-center">Sin registros por ahora.</td></tr>
+          <tr>
+            <td colspan="6" class="text-center py-4">Sin registros por ahora.</td>
+          </tr>
           {% endfor %}
         </tbody>
       </table>

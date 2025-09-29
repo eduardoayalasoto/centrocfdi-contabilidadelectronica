@@ -1,13 +1,15 @@
 {% if preview %}
-  <div class="card mt-4">
-    <div class="card-header pb-0"><h6 class="mb-0">Previsualización</h6></div>
+  <div class="card mt-4 shadow border-0">
+    <div class="card-header pb-0">
+      <h6 class="mb-0">Previsualización</h6>
+    </div>
     <div class="card-body px-3 py-3">
       <div class="table-responsive">
-        <table class="table table-preview">
+        <table class="table align-items-center mb-0 table-preview">
           <thead>
             <tr>
               {% for key in preview.0.keys %}
-                <th>{{ key }}</th>
+                <th class="text-uppercase text-secondary text-xs font-weight-bolder opacity-7">{{ key }}</th>
               {% endfor %}
             </tr>
           </thead>
@@ -15,7 +17,7 @@
             {% for row in preview %}
               <tr>
                 {% for value in row.values %}
-                  <td>{{ value }}</td>
+                  <td class="text-sm">{{ value }}</td>
                 {% endfor %}
               </tr>
             {% endfor %}

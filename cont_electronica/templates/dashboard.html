@@ -1,30 +1,54 @@
 {% extends 'base_softui.html' %}
 {% block content %}
 <div class="row">
-  <div class="col-md-4">
-    <div class="card">
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="card h-100 shadow-lg border-0">
       <div class="card-body">
-        <h5 class="card-title">Catálogo de Cuentas</h5>
-        <p class="card-text">Carga tu catálogo y genera el XML sellado con un clic. ✅</p>
-        <a href="{% url 'catalogo' %}" class="btn btn-primary">Ir al módulo</a>
+        <div class="d-flex align-items-center">
+          <div class="icon icon-shape bg-gradient-primary shadow text-center rounded-circle">
+            <i class="fas fa-book text-white"></i>
+          </div>
+          <div class="ms-3">
+            <p class="text-sm text-uppercase text-muted font-weight-bold mb-1">Catálogo v1.3</p>
+            <h5 class="font-weight-bolder mb-0">Cuentas SAT selladas</h5>
+          </div>
+        </div>
+        <p class="mt-3 text-sm">Carga tu catálogo, valida CodAgrup y genera XML con sello en segundos. ✅</p>
+        <a href="{% url 'catalogo' %}" class="btn btn-soft-primary btn-sm">Ir al módulo</a>
       </div>
     </div>
   </div>
-  <div class="col-md-4">
-    <div class="card">
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="card h-100 shadow-lg border-0">
       <div class="card-body">
-        <h5 class="card-title">Balanza de Comprobación</h5>
-        <p class="card-text">Valida saldos y genera tu balanza electrónica. 📊</p>
-        <a href="{% url 'balanza' %}" class="btn btn-primary">Ir al módulo</a>
+        <div class="d-flex align-items-center">
+          <div class="icon icon-shape bg-gradient-success shadow text-center rounded-circle">
+            <i class="fas fa-scale-balanced text-white"></i>
+          </div>
+          <div class="ms-3">
+            <p class="text-sm text-uppercase text-muted font-weight-bold mb-1">Balanza v1.3</p>
+            <h5 class="font-weight-bolder mb-0">Saldos cuadrando</h5>
+          </div>
+        </div>
+        <p class="mt-3 text-sm">Valida saldos iniciales, movimientos y finales con reglas SAT. 📊</p>
+        <a href="{% url 'balanza' %}" class="btn btn-soft-primary btn-sm">Ir al módulo</a>
       </div>
     </div>
   </div>
-  <div class="col-md-4">
-    <div class="card">
+  <div class="col-lg-4 col-md-12 mb-4">
+    <div class="card h-100 shadow-lg border-0">
       <div class="card-body">
-        <h5 class="card-title">Pólizas y auxiliares</h5>
-        <p class="card-text">Integra pólizas, folios y auxiliares con validaciones. 📂</p>
-        <a href="{% url 'polizas' %}" class="btn btn-primary">Ir al módulo</a>
+        <div class="d-flex align-items-center">
+          <div class="icon icon-shape bg-gradient-warning shadow text-center rounded-circle">
+            <i class="fas fa-file-invoice text-white"></i>
+          </div>
+          <div class="ms-3">
+            <p class="text-sm text-uppercase text-muted font-weight-bold mb-1">Pólizas y auxiliares</p>
+            <h5 class="font-weight-bolder mb-0">Control documental</h5>
+          </div>
+        </div>
+        <p class="mt-3 text-sm">Integra pólizas, folios y auxiliares con referencias UUID y CodAgrup. 📂</p>
+        <a href="{% url 'polizas' %}" class="btn btn-soft-primary btn-sm">Ir al módulo</a>
       </div>
     </div>
   </div>
