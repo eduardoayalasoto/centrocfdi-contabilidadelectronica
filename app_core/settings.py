@@ -17,7 +17,9 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dummy-secret-key-change-me")
 
 DEBUG = os.getenv("DJANGO_DEBUG", "0") == "1"
 
-ALLOWED_HOSTS: list[str] = [host for host in os.getenv("DJANGO_ALLOWED_HOSTS", "").split(",") if host]
+ALLOWED_HOSTS: list[str] = [
+    host for host in os.getenv("DJANGO_ALLOWED_HOSTS", "").split(",") if host
+]
 
 
 INSTALLED_APPS = [
@@ -77,7 +79,9 @@ DATABASES = {
 
 
 AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
+    },
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
@@ -120,7 +124,7 @@ LOGGING = {
 }
 
 
-SOFTUI_BRAND = "Centro CFDI Contabilidad Electrónica"
+SOFTUI_BRAND = "CentroCFDI"
 
 
 COD_AGRUPADOR_PATH = os.getenv(
@@ -129,5 +133,6 @@ COD_AGRUPADOR_PATH = os.getenv(
 )
 
 
-CSD_ENCRYPTION_KEY = os.getenv("CSD_ENCRYPTION_KEY", SECRET_KEY[:32].ljust(32, "0")).encode("utf-8")
-
+CSD_ENCRYPTION_KEY = os.getenv(
+    "CSD_ENCRYPTION_KEY", SECRET_KEY[:32].ljust(32, "0")
+).encode("utf-8")
