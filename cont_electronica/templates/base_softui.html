@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{ title|default:"Contabilidad Electrónica" }}</title>
     <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700,800" />
     <link rel="stylesheet" href="{% static 'softui/css/nucleo-icons.css' %}" />
     <link rel="stylesheet" href="{% static 'softui/css/nucleo-svg.css' %}" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/J+zY+eVx1YB1zY7tUj2V1R5m+Xjg1whhtjfiPgk41IrTnfjpJ1rssZCvGSqt94FP+0P4iX1xw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -14,11 +14,11 @@
     <link rel="stylesheet" href="{% static 'css/app.css' %}" />
   </head>
   <body class="g-sidenav-show bg-gray-100">
-    <div class="min-height-300 bg-gradient-primary position-absolute w-100"></div>
     <aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-3" id="sidenav-main">
       <div class="sidenav-header">
+        <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
         <a class="navbar-brand m-0" href="{% url 'dashboard' %}">
-
+          <img src="{% static 'img/logo-softui.svg' %}" class="navbar-brand-img h-100" alt="logo" />
           <span class="ms-1 font-weight-bold">{{ brand|default:SOFTUI_BRAND }}</span>
         </a>
       </div>
@@ -90,8 +90,34 @@
       <nav class="navbar navbar-main navbar-expand-lg px-0 mx-4 shadow-none border-radius-xl" id="navbarBlur" navbar-scroll="true">
         <div class="container-fluid py-1 px-3">
           <nav aria-label="breadcrumb">
-            <h6 class="font-weight-bolder text-white mb-0">{{ title|default:"Contabilidad Electrónica" }}</h6>
+            <ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0 me-sm-6 me-5">
+              {% block breadcrumb %}
+                <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="{% url 'dashboard' %}">Inicio</a></li>
+                <li class="breadcrumb-item text-sm text-dark active" aria-current="page">{{ title|default:"Contabilidad Electrónica" }}</li>
+              {% endblock %}
+            </ol>
+            <h6 class="font-weight-bolder mb-0">{{ title|default:"Contabilidad Electrónica" }}</h6>
           </nav>
+          <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
+            <ul class="navbar-nav justify-content-end">
+              {% block navbar_actions %}
+                <li class="nav-item d-xl-none ps-3 d-flex align-items-center">
+                  <a href="javascript:;" class="nav-link text-body p-0" id="iconNavbarSidenav">
+                    <div class="sidenav-toggler-inner">
+                      <i class="sidenav-toggler-line"></i>
+                      <i class="sidenav-toggler-line"></i>
+                      <i class="sidenav-toggler-line"></i>
+                    </div>
+                  </a>
+                </li>
+                <li class="nav-item px-3 d-flex align-items-center">
+                  <a href="javascript:;" class="nav-link text-body p-0">
+                    <i class="fa fa-cog fixed-plugin-button-nav cursor-pointer"></i>
+                  </a>
+                </li>
+              {% endblock %}
+            </ul>
+          </div>
         </div>
       </nav>
       <div class="container-fluid py-4">
