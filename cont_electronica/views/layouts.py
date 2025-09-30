@@ -54,7 +54,7 @@ class LayoutBalanzaDownloadView(View):
 
 
 class LayoutPolizasDownloadView(View):
-    """Descarga directa del layout de pólizas y auxiliares."""
+    """Descarga directa del layout actualizado de pólizas."""
 
     def get(self, request: HttpRequest) -> HttpResponse:  # noqa: D401
         content = layouts_service.build_layout_polizas_y_auxiliares()

@@ -25,15 +25,6 @@ class ExcelLayoutBuilderTests(unittest.TestCase):
         workbook_stream = builder()
         return load_workbook(filename=workbook_stream)
 
-    def test_instruction_sheet_is_numbered(self):
-        """Every instruction should be enumerated with a human-friendly index."""
-
-        workbook = self._load_from_builder(excel.build_catalog_layout)
-        sheet = workbook["Instrucciones"]
-        instructions = [value[0] for value in sheet.iter_rows(min_row=4, max_col=1, values_only=True)]
-        expected = [f"{idx}. {text}" for idx, text in enumerate(excel.CATALOGO_INSTRUCTIONS, start=1)]
-        self.assertEqual(instructions, expected)
-
     def test_freeze_panes_is_disabled(self):
         """Layouts should not ship with panel locks so users can desplazar libremente."""
 
@@ -42,13 +33,29 @@ class ExcelLayoutBuilderTests(unittest.TestCase):
             sheet = workbook[sheet_name]
             self.assertIsNone(sheet.freeze_panes)
 
-    def test_extra_sheets_have_expected_headers(self):
-        """Extra sheets defined for pólizas must mirror the configured headers."""
+    def test_catalog_layout_contains_only_main_sheet(self):
+        """Catalog layout should only expose the main sheet with the configured headers."""
+
+        workbook = self._load_from_builder(excel.build_catalog_layout)
+        self.assertEqual(workbook.sheetnames, ["Catálogo"])
+        headers = [cell.value for cell in workbook["Catálogo"][1]]
+        self.assertEqual(headers, excel.CATALOGO_HEADERS)
+
+    def test_balanza_layout_contains_only_main_sheet(self):
+        """Balanza layout should only expose the main sheet with the configured headers."""
+
+        workbook = self._load_from_builder(excel.build_balanza_layout)
+        self.assertEqual(workbook.sheetnames, ["Balanza"])
+        headers = [cell.value for cell in workbook["Balanza"][1]]
+        self.assertEqual(headers, excel.BALANZA_HEADERS)
+
+    def test_polizas_layout_contains_only_main_sheet(self):
+        """Pólizas layout should only expose the main sheet with the configured headers."""
 
         workbook = self._load_from_builder(excel.build_polizas_layout)
-        for sheet_name, headers in excel.POLIZAS_EXTRA_SHEETS:
-            sheet_headers = [cell.value for cell in workbook[sheet_name][3]]
-            self.assertEqual(sheet_headers, headers)
+        self.assertEqual(workbook.sheetnames, ["Pólizas"])
+        headers = [cell.value for cell in workbook["Pólizas"][1]]
+        self.assertEqual(headers, excel.POLIZAS_HEADERS)
 
 
 if __name__ == "__main__":  # pragma: no cover - manual execution helper
