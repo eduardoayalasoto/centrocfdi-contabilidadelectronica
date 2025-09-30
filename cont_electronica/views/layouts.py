@@ -5,6 +5,7 @@ from __future__ import annotations
 from django.http import HttpRequest, HttpResponse
 from django.views import View
 
+from common import excel
 from cont_electronica.services import layouts_service
 
 
@@ -24,7 +25,19 @@ class LayoutsView(View):
 
         from django.shortcuts import render
 
-        return render(request, self.template_name)
+        help_points = {
+            "catalogo": excel.CATALOGO_INSTRUCTIONS,
+            "balanza": excel.BALANZA_INSTRUCTIONS,
+            "polizas": excel.POLIZAS_INSTRUCTIONS,
+        }
+
+        return render(
+            request,
+            self.template_name,
+            {
+                "layout_help_points": help_points,
+            },
+        )
 
 
 class LayoutCatalogoDownloadView(View):
@@ -54,7 +67,7 @@ class LayoutBalanzaDownloadView(View):
 
 
 class LayoutPolizasDownloadView(View):
-    """Descarga directa del layout de pólizas y auxiliares."""
+    """Descarga directa del layout actualizado de pólizas."""
 
     def get(self, request: HttpRequest) -> HttpResponse:  # noqa: D401
         content = layouts_service.build_layout_polizas_y_auxiliares()

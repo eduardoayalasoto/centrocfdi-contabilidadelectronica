@@ -58,7 +58,7 @@ def build_layout_balanza() -> bytes:
 
 
 def build_layout_polizas_y_auxiliares() -> bytes:
-    """Genera un XLSX con pólizas y hojas auxiliares."""
+    """Genera un XLSX con el layout actualizado de pólizas."""
 
     workbook_stream = excel.build_polizas_layout()
     workbook_stream.seek(0)

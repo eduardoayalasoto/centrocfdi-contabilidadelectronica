@@ -9,6 +9,13 @@
       </div>
       <div class="card-body">
         <p class="text-sm">Plantilla Excel lista para completar NumCta, Desc, Nivel y Natur. 📘</p>
+        {% with layout_help_points.catalogo as instructions %}
+        <ul class="text-sm ps-3">
+          {% for instruction in instructions %}
+          <li class="mb-1">{{ instruction }}</li>
+          {% endfor %}
+        </ul>
+        {% endwith %}
         <a class="btn btn-soft-primary w-100" href="?layout=catalogo">Descargar layout</a>
       </div>
     </div>
@@ -21,6 +28,13 @@
       </div>
       <div class="card-body">
         <p class="text-sm">Estructura oficial para saldos iniciales, debe, haber y saldos finales. 📊</p>
+        {% with layout_help_points.balanza as instructions %}
+        <ul class="text-sm ps-3">
+          {% for instruction in instructions %}
+          <li class="mb-1">{{ instruction }}</li>
+          {% endfor %}
+        </ul>
+        {% endwith %}
         <a class="btn btn-soft-primary w-100" href="?layout=balanza">Descargar layout</a>
       </div>
     </div>
@@ -33,6 +47,13 @@
       </div>
       <div class="card-body">
         <p class="text-sm">Incluye instrucciones para referencias UUID y cuentas SAT. 📁</p>
+        {% with layout_help_points.polizas as instructions %}
+        <ul class="text-sm ps-3">
+          {% for instruction in instructions %}
+          <li class="mb-1">{{ instruction }}</li>
+          {% endfor %}
+        </ul>
+        {% endwith %}
         <a class="btn btn-soft-primary w-100" href="?layout=polizas">Descargar ZIP</a>
       </div>
     </div>
