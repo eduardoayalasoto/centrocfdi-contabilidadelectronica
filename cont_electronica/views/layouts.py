@@ -2,11 +2,40 @@
 
 from __future__ import annotations
 
+from typing import Dict, Iterable
+
 from django.http import HttpRequest, HttpResponse
 from django.views import View
 
 from common import excel
 from cont_electronica.services import layouts_service
+
+
+def _resolve_help_points() -> Dict[str, Iterable[str]]:
+    """Return the help bullet points for each layout download option.
+
+    Older deployments may run code that predates the instruction constants
+    defined in :mod:`common.excel`.  Accessing the attributes defensively keeps
+    the landing page working even if the project hasn't been fully upgraded
+    yet, instead of bubbling an :class:`AttributeError` to the user.
+    """
+
+    fallback: Dict[str, Iterable[str]] = {
+        "catalogo": (),
+        "balanza": (),
+        "polizas": (),
+    }
+    attribute_map = {
+        "catalogo": "CATALOGO_INSTRUCTIONS",
+        "balanza": "BALANZA_INSTRUCTIONS",
+        "polizas": "POLIZAS_INSTRUCTIONS",
+    }
+
+    help_points: Dict[str, Iterable[str]] = {}
+    for key, attr_name in attribute_map.items():
+        help_points[key] = getattr(excel, attr_name, fallback[key])
+
+    return help_points
 
 
 class LayoutsView(View):
@@ -25,11 +54,7 @@ class LayoutsView(View):
 
         from django.shortcuts import render
 
-        help_points = {
-            "catalogo": excel.CATALOGO_INSTRUCTIONS,
-            "balanza": excel.BALANZA_INSTRUCTIONS,
-            "polizas": excel.POLIZAS_INSTRUCTIONS,
-        }
+        help_points = _resolve_help_points()
 
         return render(
             request,
