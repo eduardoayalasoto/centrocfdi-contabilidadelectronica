@@ -52,6 +52,27 @@ def _build_workbook(layout_name: str, main_sheet_headers: Sequence[str]) -> Byte
     return _workbook_to_bytes(workbook)
 
 
+# Human friendly help text displayed next to each download button in the
+# ``LayoutsView`` landing page.  They summarise the main characteristics of the
+# generated files so that users know what to expect before downloading.
+CATALOGO_INSTRUCTIONS: List[str] = [
+    "RFC, Mes y Año se completan automáticamente al generar el XML.",
+    "CodAgrup viene precargado según el catálogo publicado por el SAT.",
+    "Solo captura NumCta, Descripción, Naturaleza y Nivel de la cuenta.",
+]
+
+BALANZA_INSTRUCTIONS: List[str] = [
+    "Incluye columnas oficiales para saldos iniciales, debe, haber y fin.",
+    "TipoEnvio ya está configurado para normal; ajusta a C si es complementaria.",
+    "Respeta el formato numérico con dos decimales para evitar rechazos.",
+]
+
+POLIZAS_INSTRUCTIONS: List[str] = [
+    "Contiene hojas para pólizas, folios y auxiliares con la estructura SAT.",
+    "Puedes registrar UUID de CFDI en las columnas de auxiliares vinculadas.",
+    "Recuerda capturar el RFC tercero cuando se registran movimientos con terceros.",
+]
+
 # Column names used in the Catálogo layout sheet.  They mirror the XML attributes
 # used by ``Catalogo`` and ``Ctas`` in the SAT schema.
 CATALOGO_HEADERS: List[str] = [
