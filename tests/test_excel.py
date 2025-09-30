@@ -50,6 +50,27 @@ class ExcelLayoutBuilderTests(unittest.TestCase):
             sheet_headers = [cell.value for cell in workbook[sheet_name][3]]
             self.assertEqual(sheet_headers, headers)
 
+    def test_catalogo_headers_follow_xsd_fields(self):
+        """The catálogo worksheet must expose únicamente los campos obligatorios."""
+
+        workbook = self._load_from_builder(excel.build_catalog_layout)
+        headers = [cell.value for cell in workbook["Catálogo"][3]]
+        self.assertEqual(headers, excel.CATALOGO_HEADERS)
+
+    def test_balanza_headers_follow_xsd_fields(self):
+        """The balanza worksheet should list only the atributos requeridos."""
+
+        workbook = self._load_from_builder(excel.build_balanza_layout)
+        headers = [cell.value for cell in workbook["Balanza"][3]]
+        self.assertEqual(headers, excel.BALANZA_HEADERS)
+
+    def test_polizas_headers_follow_xsd_fields(self):
+        """The pólizas worksheet must align with los campos del esquema XSD."""
+
+        workbook = self._load_from_builder(excel.build_polizas_layout)
+        headers = [cell.value for cell in workbook["Pólizas"][3]]
+        self.assertEqual(headers, excel.POLIZAS_HEADERS)
+
 
 if __name__ == "__main__":  # pragma: no cover - manual execution helper
     unittest.main()

@@ -31,18 +31,15 @@ def build_layout_catalogo_preloaded_codagrup() -> bytes:
             [
                 "",  # RFC
                 "",  # Mes
-                "",  # Año
-                "",  # TipoEnvio
-                "",  # NumeroOrden
-                "",  # NumeroTramite
+                "",  # Anio
                 row.get("CodAgrup", ""),
-                "",  # Cuenta
-                row.get("Descripcion", ""),
-                "",  # Naturaleza
+                "",  # NumCta
+                row.get("Descripcion", ""),  # Desc
+                "",  # Natur
                 row.get("Nivel", ""),
-                "",  # SubcuentaDe
-                "",  # SaldoInicial
-                "",  # SaldoFinal
+                "",  # SubCtaDe
+                "",  # SaldoIni
+                "",  # SaldoFin
             ]
         )
 

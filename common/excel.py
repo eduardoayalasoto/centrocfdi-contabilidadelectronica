@@ -127,27 +127,24 @@ def _build_workbook(
 CATALOGO_HEADERS: List[str] = [
     "RFC",
     "Mes",
-    "Año",
-    "TipoEnvio",
-    "NumeroOrden",
-    "NumeroTramite",
-    "CodigoAgrupador",
-    "Cuenta",
-    "Descripcion",
-    "Naturaleza",
+    "Anio",
+    "CodAgrup",
+    "NumCta",
+    "Desc",
+    "Natur",
     "Nivel",
-    "SubcuentaDe",
-    "SaldoInicial",
-    "SaldoFinal",
+    "SubCtaDe",
+    "SaldoIni",
+    "SaldoFin",
 ]
 
 # Step-by-step guidance shown in the instructions sheet for Catálogo.
 CATALOGO_INSTRUCTIONS: List[str] = [
     "Revise la hoja Catálogo: todas las cuentas del SAT ya vienen precargadas para que solo complete la información propia.",
-    "Capture primero los datos generales (RFC, Mes, Año, TipoEnvio, NumeroOrden y NumeroTramite) antes de editar las cuentas.",
-    "Rellene únicamente las columnas Cuenta, Descripcion, Naturaleza, Nivel, SubcuentaDe, SaldoInicial y SaldoFinal cuando la fila aplique.",
+    "Capture primero los datos generales (RFC, Mes y Anio) antes de editar las cuentas.",
+    "Rellene únicamente las columnas NumCta, Desc, Natur, Nivel, SubCtaDe, SaldoIni y SaldoFin cuando la fila aplique.",
     "Use 'D' para cuentas de naturaleza deudora y 'A' para cuentas acreedoras según el comportamiento contable de la cuenta.",
-    "Respete la jerarquía indicada en la columna Nivel y relacione subcuentas con su cuenta padre mediante el campo SubcuentaDe.",
+    "Respete la jerarquía indicada en la columna Nivel y relacione subcuentas con su cuenta padre mediante el campo SubCtaDe.",
     "Puede eliminar o dejar en blanco las filas que no utilice; el validador ignorará las filas sin datos capturados.",
 ]
 
@@ -155,20 +152,18 @@ CATALOGO_INSTRUCTIONS: List[str] = [
 BALANZA_HEADERS: List[str] = [
     "RFC",
     "Mes",
-    "Año",
+    "Anio",
     "TipoEnvio",
-    "NumeroOrden",
-    "NumeroTramite",
     "NumCta",
-    "SaldoInicial",
+    "SaldoIni",
     "Debe",
     "Haber",
-    "SaldoFinal",
+    "SaldoFin",
 ]
 
 # Guidance entries displayed for the Balanza layout.
 BALANZA_INSTRUCTIONS: List[str] = [
-    "Complete los datos generales (RFC, Mes, Año, TipoEnvio, NumeroOrden y NumeroTramite) para identificar el envío.",
+    "Complete los datos generales (RFC, Mes, Anio y TipoEnvio) para identificar el envío.",
     "Utilice exactamente los mismos números de cuenta registrados en el catálogo para mantener la trazabilidad.",
     "El saldo inicial debe coincidir con el saldo final del período anterior registrado en el SAT.",
     "Capture los importes con dos decimales y sin separadores de miles para evitar rechazos.",
@@ -180,19 +175,18 @@ BALANZA_INSTRUCTIONS: List[str] = [
 POLIZAS_HEADERS: List[str] = [
     "RFC",
     "Mes",
-    "Año",
-    "TipoEnvio",
-    "NumeroOrden",
-    "NumeroTramite",
+    "Anio",
+    "TipoSolicitud",
+    "NumOrden",
+    "NumTramite",
     "NumUnIdenPol",
     "Fecha",
     "Concepto",
-    "TipoPoliza",
 ]
 
 # Steps displayed in the instruction sheet for the Pólizas layout.
 POLIZAS_INSTRUCTIONS: List[str] = [
-    "Capture los datos generales (RFC, Mes, Año, TipoEnvio, NumeroOrden y NumeroTramite) en la parte superior de la hoja Pólizas.",
+    "Capture los datos generales (RFC, Mes, Anio, TipoSolicitud, NumOrden y NumTramite) en la parte superior de la hoja Pólizas.",
     "Cada póliza debe tener un identificador único (NumUnIdenPol) y una fecha en formato AAAA-MM-DD.",
     "Seleccione el tipo de póliza (Ingreso, Egreso o Diario) conforme al movimiento contable registrado.",
     "Detalle cada movimiento en la hoja Transacciones con el número de cuenta SAT, descripción y montos en Debe/Haber.",
