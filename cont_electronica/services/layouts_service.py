@@ -34,12 +34,10 @@ def build_layout_catalogo_preloaded_codagrup() -> bytes:
                 "",  # Anio
                 row.get("CodAgrup", ""),
                 "",  # NumCta
-                row.get("Descripcion", ""),  # Desc
+                row.get("Descripcion", ""),
                 "",  # Natur
                 row.get("Nivel", ""),
                 "",  # SubCtaDe
-                "",  # SaldoIni
-                "",  # SaldoFin
             ]
         )
 
