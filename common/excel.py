@@ -63,7 +63,7 @@ CATALOGO_INSTRUCTIONS: List[str] = [
 
 BALANZA_INSTRUCTIONS: List[str] = [
     "Incluye columnas oficiales para saldos iniciales, debe, haber y fin.",
-    "TipoEnvio ya está configurado para normal; ajusta a C si es complementaria.",
+    "Selecciona el TipoEnvio en el formulario (N normal, C complementaria).",
     "Respeta el formato numérico con dos decimales para evitar rechazos.",
 ]
 
@@ -76,9 +76,6 @@ POLIZAS_INSTRUCTIONS: List[str] = [
 # Column names used in the Catálogo layout sheet.  They mirror the XML attributes
 # used by ``Catalogo`` and ``Ctas`` in the SAT schema.
 CATALOGO_HEADERS: List[str] = [
-    "RFC",
-    "Mes",
-    "Anio",
     "CodAgrup",
     "NumCta",
     "Desc",
@@ -89,9 +86,6 @@ CATALOGO_HEADERS: List[str] = [
 
 # Column names used in the Balanza (trial balance) layout sheet.
 BALANZA_HEADERS: List[str] = [
-    "RFC",
-    "Mes",
-    "Anio",
     "TipoEnvio",
     "NumCta",
     "SaldoIni",
@@ -102,9 +96,6 @@ BALANZA_HEADERS: List[str] = [
 
 # Column names used for the main Pólizas sheet.
 POLIZAS_HEADERS: List[str] = [
-    "RFC",
-    "Mes",
-    "Anio",
     "TipoSolicitud",
     "NumOrden",
     "NumTramite",

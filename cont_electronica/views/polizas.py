@@ -67,7 +67,7 @@ class PolizasUploadView(View):
                     anio=anio,
                     sellar=has_csd,
                 )
-                xsd_path = settings.BASE_DIR / "assets" / "polizas_1_3.xsd"
+                xsd_path = settings.BASE_DIR / "assets" / "PolizasPeriodo_1_3.xsd"
                 violaciones = xml_service.validate_against_xsd(xml_bytes, str(xsd_path))
                 if violaciones:
                     estado = "error"

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 from typing import Tuple
 
 import bleach
@@ -18,6 +19,21 @@ CATALOGO_NS = "http://www.sat.gob.mx/esquemas/ContabilidadE/1_3/CatalogoCuentas"
 BALANZA_NS = "http://www.sat.gob.mx/esquemas/ContabilidadE/1_3/BalanzaComprobacion"
 POLIZAS_NS = "http://www.sat.gob.mx/esquemas/ContabilidadE/1_3/PolizasPeriodo"
 XSI_NS = "http://www.w3.org/2001/XMLSchema-instance"
+
+ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets"
+XSD_REMOTE_MAP = {
+    "http://www.sat.gob.mx/esquemas/ContabilidadE/1_3/CatalogosParaEsqContE/CatalogosParaEsqContE.xsd": ASSETS_DIR
+    / "CatalogosParaEsqContE.xsd",
+}
+
+
+def build_sat_filename(*, rfc: str, anio: int, mes: str, suffix: str) -> str:
+    """Regresa el nombre de archivo oficial solicitado por el SAT."""
+
+    rfc_limpio = "".join(ch for ch in str(rfc).upper() if ch.isalnum())
+    anio_str = f"{int(anio):04d}"
+    mes_str = f"{int(mes):02d}" if mes.isdigit() else mes
+    return f"{rfc_limpio}{anio_str}{mes_str}{suffix}.xml"
 
 
 def _sanitize(value: str) -> str:
@@ -49,7 +65,10 @@ def build_xml_catalogo(
     root.set("RFC", rfc.upper())
     root.set("Mes", mes)
     root.set("Anio", str(anio))
-    root.set("{%s}schemaLocation" % XSI_NS, f"{CATALOGO_NS} catalogocuentas_1_3.xsd")
+    root.set(
+        "{%s}schemaLocation" % XSI_NS,
+        f"{CATALOGO_NS} {CATALOGO_NS}/CatalogoCuentas_1_3.xsd",
+    )
 
     for _, row in df.iterrows():
         cuenta = etree.SubElement(root, "{%s}Ctas" % CATALOGO_NS)
@@ -94,7 +113,10 @@ def build_xml_balanza(
     root.set("Mes", mes)
     root.set("Anio", str(anio))
     root.set("TipoEnvio", tipo_envio)
-    root.set("{%s}schemaLocation" % XSI_NS, f"{BALANZA_NS} balanza_1_3.xsd")
+    root.set(
+        "{%s}schemaLocation" % XSI_NS,
+        f"{BALANZA_NS} {BALANZA_NS}/BalanzaComprobacion_1_3.xsd",
+    )
 
     for _, row in df.iterrows():
         cuenta = etree.SubElement(root, "{%s}Ctas" % BALANZA_NS)
@@ -138,7 +160,10 @@ def build_xml_polizas(
     root.set("TipoSolicitud", "AF")
     root.set("NumOrden", "")
     root.set("NumTramite", "")
-    root.set("{%s}schemaLocation" % XSI_NS, f"{POLIZAS_NS} polizas_1_3.xsd")
+    root.set(
+        "{%s}schemaLocation" % XSI_NS,
+        f"{POLIZAS_NS} {POLIZAS_NS}/PolizasPeriodo_1_3.xsd",
+    )
 
     for _, row in df.iterrows():
         poliza = etree.SubElement(root, "{%s}Poliza" % POLIZAS_NS)
@@ -218,10 +243,19 @@ def _cadena_original_polizas(root: etree._Element) -> str:
 def validate_against_xsd(xml_bytes: bytes, xsd_path: str) -> list[str]:
     """Valida un XML contra un esquema XSD."""
 
+    class _LocalResolver(etree.Resolver):
+        def resolve(self, url, pubid, context):  # noqa: D401 - firma requerida por lxml
+            local_path = XSD_REMOTE_MAP.get(url)
+            if local_path and local_path.exists():
+                return self.resolve_filename(str(local_path), context)
+            return None
+
+    parser = etree.XMLParser()
+    parser.resolvers.add(_LocalResolver())
+
     xml_doc = etree.fromstring(xml_bytes)
-    xsd_doc = etree.parse(xsd_path)
+    xsd_doc = etree.parse(xsd_path, parser)
     schema = etree.XMLSchema(xsd_doc)
     if schema.validate(xml_doc):
         return []
     return [str(error) for error in schema.error_log]
-

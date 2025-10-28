@@ -9,7 +9,6 @@ from django.conf import settings
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
-from django.utils import timezone
 from django.views import View
 
 from cont_electronica.forms.upload_forms import CatalogoUploadForm
@@ -78,8 +77,12 @@ class CatalogoUploadView(View):
                     messages.error(request, "❌ El XML no valida contra el XSD. Corrige y reintenta.")
                 else:
                     contexto["xml_generado"] = base64.b64encode(xml_bytes).decode("utf-8")
-                    timestamp = timezone.now().strftime("%Y%m%d%H%M%S")
-                    contexto["xml_nombre"] = f"Catalogo_{empresa.rfc}_{anio}{mes}_{timestamp}.xml"
+                    contexto["xml_nombre"] = xml_service.build_sat_filename(
+                        rfc=empresa.rfc,
+                        anio=anio,
+                        mes=mes,
+                        suffix="CT",
+                    )
                     if has_csd:
                         messages.success(request, "✅ XML generado y sellado correctamente.")
                     else:
