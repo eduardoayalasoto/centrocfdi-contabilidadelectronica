@@ -13,10 +13,6 @@ def _build_catalogo_layout() -> BytesIO:
     """Create an in-memory Excel file that mimics the SAT layout."""
 
     datos = {
-        "RFC": ["CHM940829HM8"],
-        "Mes": [9],
-        "Año": [2025],
-        "TipoEnvio": ["Ordinario"],
         "CodigoAgrupador": ["180.01"],
         "Cuenta": ["111000"],
         "Descripcion": ["Crédito mercantil"],
@@ -36,30 +32,10 @@ def _build_catalogo_layout_with_metadata() -> BytesIO:
     """Build a layout with filas de cabecera y metadatos antes de la tabla."""
 
     filas = [
-        ["Versión", "1.3", "", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", "", "", ""],
-        [
-            "RFC",
-            "Mes",
-            "Año",
-            "TipoEnvio",
-            "CodigoAgrupador",
-            "Cuenta",
-            "Descripcion",
-            "Naturaleza",
-            "Nivel",
-        ],
-        [
-            "CHM940829HM8",
-            "9",
-            "2025",
-            "Ordinario",
-            "180.01",
-            "111000",
-            "Crédito mercantil",
-            "D",
-            "2",
-        ],
+        ["Versión", "1.3", "", "", "", "", ""],
+        ["", "", "", "", "", "", ""],
+        ["CodAgrup", "NumCta", "Desc", "Natur", "Nivel", "SubCtaDe"],
+        ["180.01", "111000", "Crédito mercantil", "D", "2", ""],
     ]
     df = pd.DataFrame(filas)
     buffer = BytesIO()

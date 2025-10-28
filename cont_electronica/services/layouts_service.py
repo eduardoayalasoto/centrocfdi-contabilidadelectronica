@@ -29,9 +29,6 @@ def build_layout_catalogo_preloaded_codagrup() -> bytes:
     for _, row in catalogo.iterrows():
         sheet.append(
             [
-                "",  # RFC
-                "",  # Mes
-                "",  # Anio
                 row.get("CodAgrup", ""),
                 "",  # NumCta
                 row.get("Descripcion", ""),

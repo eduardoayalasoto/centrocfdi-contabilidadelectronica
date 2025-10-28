@@ -9,7 +9,6 @@ from django.conf import settings
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
-from django.utils import timezone
 from django.views import View
 
 from cont_electronica.forms.upload_forms import BalanzaUploadForm
@@ -68,7 +67,7 @@ class BalanzaUploadView(View):
                     tipo_envio=tipo_envio,
                     sellar=has_csd,
                 )
-                xsd_path = settings.BASE_DIR / "assets" / "balanza_1_3.xsd"
+                xsd_path = settings.BASE_DIR / "assets" / "BalanzaComprobacion_1_3.xsd"
                 violaciones = xml_service.validate_against_xsd(xml_bytes, str(xsd_path))
                 if violaciones:
                     estado = "error"
@@ -76,8 +75,12 @@ class BalanzaUploadView(View):
                     messages.error(request, "❌ Violaciones al XSD detectadas.")
                 else:
                     contexto["xml_generado"] = base64.b64encode(xml_bytes).decode("utf-8")
-                    timestamp = timezone.now().strftime("%Y%m%d%H%M%S")
-                    contexto["xml_nombre"] = f"Balanza_{empresa.rfc}_{anio}{mes}_{tipo_envio}_{timestamp}.xml"
+                    contexto["xml_nombre"] = xml_service.build_sat_filename(
+                        rfc=empresa.rfc,
+                        anio=anio,
+                        mes=mes,
+                        suffix="BN",
+                    )
                     if has_csd:
                         messages.success(request, "✅ Balanza generada y sellada.")
                     else:
